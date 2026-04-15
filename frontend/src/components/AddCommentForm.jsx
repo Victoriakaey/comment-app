@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { createComment } from "../api/comments";
-import Button from "./Button";
+import Button from "./common/Button";
 
 const AddCommentForm = ({ onCommentAdded }) => {
     const [content, setContent] = useState("");
@@ -28,7 +28,7 @@ const AddCommentForm = ({ onCommentAdded }) => {
     };
 
     return (
-        <div className="px-4 mb-4">
+        <div className="px-4">
 
             <form onSubmit={handleSubmit} className="flex flex-col rounded border border-gray-950 p-4">
                 <p className="font-semibold mb-3"> Got anything you want to add to the mix? </p>

@@ -1,15 +1,14 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
 import { getComments } from "../api/comments";
 
-export const useComments = () => {
+export const useComments = ({ sort, order } = {}) => {
     const [comments, setComments] = useState([]);   
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
 
-    const fetchComments = async () => {
+    const fetchComments = useCallback(async () => {
         try {
-            // setLoading(true);
-            const data = await getComments();
+            const data = await getComments({ sort, order });
             setComments(data);
             setError(null); 
         } catch (err) {
@@ -17,11 +16,11 @@ export const useComments = () => {
         } finally {
             setLoading(false);
         }
-    };
+    }, [sort, order]);
 
     useEffect(() => {
         fetchComments();
-    }, []);
+    }, [fetchComments]);
 
     return { comments, loading, error, fetchComments };
 };

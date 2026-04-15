@@ -2,6 +2,12 @@ import CommentImage from "./CommentImage";
 import CommentEditor from "./CommentEditor";
 import CommentCardHeader from "./CommentCardHeader";
 
+const formatDate = (value) => {
+    if (!value) return "Unknown";
+    const date = new Date(value);
+    return isNaN(date.getTime()) ? "Unknown" : date.toLocaleString();
+};
+
 const CommentCard = ({
     comment,
     isEditing,
@@ -39,7 +45,7 @@ const CommentCard = ({
         />
 
         <div className="flex justify-between mt-1">
-            <p className="text-sm text-gray-500">{comment.date}</p>
+            <p className="text-sm text-gray-500">{formatDate(comment.date)}</p>
             <p className="text-sm text-gray-500">Likes: {comment.likes}</p>
         </div>
 

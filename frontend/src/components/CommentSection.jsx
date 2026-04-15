@@ -3,9 +3,12 @@ import CommentList from "./CommentList";
 import AddCommentForm from "./AddCommentForm";
 import { useComments } from "../hooks/useComments";
 import { deleteComment, updateComment } from "../api/comments";
+import SortDropdown from "./SortDropdown";
+import { useSortParams } from "../hooks/useSortParams";
 
 const CommentSection = () => {
-    const {comments, loading, error, fetchComments} = useComments();
+    const { sortParams, updateSort } = useSortParams();
+    const {comments, loading, error, fetchComments} = useComments(sortParams);
     const [editingCommentId, setEditingCommentId] = useState(null);
     const [editedContent, setEditedContent] = useState("");
 
@@ -56,6 +59,12 @@ const CommentSection = () => {
             
             <AddCommentForm onCommentAdded={fetchComments} />
             
+            <SortDropdown 
+                sort={sortParams.sort}
+                order={sortParams.order}
+                onChange={updateSort}
+            />
+
             {comments.length === 0 ? (
                 <p>No comments available.</p>
             ) : (

@@ -6,14 +6,16 @@ const normalizeComment = (comment) => ({
     id: Number(comment.id),
     author: comment.author ?? "Anonymous",
     content: comment.text ?? "",
-    date: new Date(comment.date).toLocaleString() ?? "Unknown",
+    date: comment.date ?? "Unknown",
     likes: Number(comment.likes) || 0,
     image: comment.image ?? null,
 })
 
-export const getComments = async () => {
+export const getComments = async ({ sort = 'date', order = 'desc' } = {}) => {
   try {
-    const response = await axios.get(`${BASE_URL}comments/`);
+    const response = await axios.get(`${BASE_URL}comments/`, {
+      params: { sort, order },
+    });
     return response.data.comments.map(normalizeComment);
   } catch (error) {
     console.error('Error fetching comments:', error);
